@@ -1,5 +1,6 @@
 """WSGI entry point (used by gunicorn in production)."""
 
+import encodings.idna  # noqa: F401  load the idna codec before the SQS thread starts
 import os
 
 from django.conf import settings
