@@ -1,0 +1,114 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group 11 Shop · Cart & Notification Service</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">G11</span>
+    <div>
+      <strong>Group 11 Shop</strong>
+      <small>Cart &amp; Notification Service · DRF + AWS SQS + Django ORM</small>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="shop" class="active">Shop</button>
+    <button data-tab="orders">My orders</button>
+    <button data-tab="admin">Order admin</button>
+    <button data-tab="messaging">Messaging monitor</button>
+  </nav>
+  <div class="user" id="userBox"></div>
+</header>
+
+<main>
+  <!-- login -->
+  <section id="loginView" class="card login hidden">
+    <h2>Sign in to start shopping</h2>
+    <p class="muted">Enter your name and email. A customer and an empty cart are created for you (POST /api/customers/).</p>
+    <form id="loginForm" novalidate>
+      <label>Full name <input name="full_name" placeholder="Mariya Selin Yazıcı" required></label>
+      <label>Email <input name="email" type="email" placeholder="you@example.com" required></label>
+      <button class="primary" type="submit">Continue</button>
+      <p class="form-error" id="loginError"></p>
+    </form>
+  </section>
+
+  <!-- shop -->
+  <section id="tab-shop" class="tab">
+    <div class="shop-layout">
+      <div>
+        <div class="toolbar">
+          <h2>Products</h2>
+          <input id="search" type="search" placeholder="Search products…">
+        </div>
+        <div id="products" class="grid"></div>
+      </div>
+      <aside class="card cart">
+        <h2>Your cart <span class="pill" id="cartCount">0</span></h2>
+        <div id="cartItems"></div>
+        <div class="cart-total"><span>Total</span><strong id="cartTotal">0.00 TL</strong></div>
+        <label class="address">Shipping address
+          <textarea id="address" rows="2" placeholder="Street, number, district, city (min. 10 characters)"></textarea>
+        </label>
+        <button class="primary wide" id="checkoutBtn">Place order</button>
+        <p class="hint">Placing an order publishes an <code>ORDER_PLACED</code> event to AWS SQS. The consumer confirms the order and creates a notification asynchronously.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- my orders -->
+  <section id="tab-orders" class="tab hidden">
+    <div class="two-col">
+      <div>
+        <h2>My orders</h2>
+        <div id="myOrders"></div>
+      </div>
+      <aside class="card">
+        <div class="toolbar"><h2>Notifications</h2><button class="ghost" id="markRead">Mark all read</button></div>
+        <div id="notifications"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- admin -->
+  <section id="tab-admin" class="tab hidden">
+    <div class="toolbar">
+      <h2>Order administration</h2>
+      <select id="statusFilter">
+        <option value="">All statuses</option>
+        <option>PENDING</option><option>CONFIRMED</option><option>SHIPPED</option>
+        <option>DELIVERED</option><option>CANCELLED</option>
+      </select>
+    </div>
+    <p class="muted">Changing a status calls <code>PATCH /api/orders/{id}/status/</code> and publishes an <code>ORDER_STATUS_CHANGED</code> event. Only valid transitions are offered; the API rejects the rest.</p>
+    <div id="allOrders"></div>
+  </section>
+
+  <!-- messaging -->
+  <section id="tab-messaging" class="tab hidden">
+    <h2>Messaging monitor <span class="muted small">(auto-refresh every 3 s)</span></h2>
+    <div class="stats" id="queueStats"></div>
+    <div class="card">
+      <h3>Latest events (transactional outbox → SQS)</h3>
+      <table class="table">
+        <thead><tr><th>#</th><th>Event</th><th>Order</th><th>Status</th><th>Attempts</th><th>SQS MessageId</th><th>Created</th></tr></thead>
+        <tbody id="eventsBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  SENG 315 · Homework II · Group 11 · Section 1 —
+  <a href="/api/docs/" target="_blank">API docs (Swagger)</a> ·
+  <a href="/api/" target="_blank">Browsable API</a>
+</footer>
+
+<div id="toasts"></div>
+<script src="{% static 'app.js' %}"></script>
+</body>
+</html>
