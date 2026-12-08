@@ -91,3 +91,19 @@ class ApiLayerTests(APITestCase):
     def test_invalid_status_value(self):
         r = self.client.patch("/api/orders/1/status/", {"status": "LOST"}, format="json")
         self.assertEqual(r.status_code, 400)
+
+    
+    def test_invalid_order_status_filter(self):
+        r = self.client.get("/api/orders/?status=INVALID")
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.data["error"]["code"], "validation_error")
+
+    def test_invalid_customer_filter(self):
+        r = self.client.get("/api/orders/?customer_id=0")
+        self.assertEqual(r.status_code, 400)
+
+    def test_valid_order_filters(self):
+        r = self.client.get(
+            f"/api/orders/?customer_id={self.cid}&status=CONFIRMED"
+        )
+        self.assertEqual(r.status_code, 200)

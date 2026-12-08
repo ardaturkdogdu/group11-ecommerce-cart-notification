@@ -28,6 +28,7 @@ from .serializers import (
     CustomerSerializer,
     NotificationSerializer,
     OrderSerializer,
+    OrderFilterSerializer,
     OrderStatusSerializer,
     OutboxEventSerializer,
     ProductSerializer,
@@ -135,11 +136,13 @@ class OrderViewSet(viewsets.ViewSet):
                    responses=OrderSerializer(many=True))
     def list(self, request):
         """GET /api/orders/?customer_id=1&status=CONFIRMED"""
-        customer_id = request.query_params.get("customer_id")
-        if customer_id is not None and not customer_id.isdigit():
-            return Response({"error": {"code": "validation_error", "message": "customer_id must be a number.",
-                                       "details": {}}}, status=status.HTTP_400_BAD_REQUEST)
-        orders = services.list_orders(customer_id=customer_id, status=request.query_params.get("status"))
+       
+        data = _valid(OrderFilterSerializer, request.query_params)
+        orders = services.list_orders(
+            customer_id=data.get("customer_id"),
+            status=data.get("status")
+        )
+
         return Response(OrderSerializer(orders, many=True).data)
 
     @extend_schema(responses=OrderSerializer)

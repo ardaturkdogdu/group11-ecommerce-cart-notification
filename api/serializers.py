@@ -114,3 +114,13 @@ class CheckoutSerializer(serializers.Serializer):
 
 class OrderStatusSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=Order.Status.choices)
+
+
+class OrderFilterSerializer(serializers.Serializer):
+    customer_id = serializers.IntegerField(
+        min_value=1, required=False
+    )
+    status = serializers.ChoiceField(
+        choices=Order.Status.choices,
+        required=False
+    )
