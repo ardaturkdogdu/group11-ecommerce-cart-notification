@@ -1,0 +1,45 @@
+   Applying contenttypes.0001_initial... OK
+   Applying auth.0001_initial... OK
+   Applying admin.0001_initial... OK
+   Applying admin.0002_logentry_remove_auto_add... OK
+   Applying admin.0003_logentry_add_action_flag_choices... OK
+   Applying contenttypes.0002_remove_content_type_name... OK
+   Applying auth.0002_alter_permission_name_max_length... OK
+   Applying auth.0003_alter_user_email_max_length... OK
+   Applying auth.0004_alter_user_username_opts... OK
+   Applying auth.0005_alter_user_last_login_null... OK
+   Applying auth.0006_require_contenttypes_0002... OK
+   Applying auth.0007_alter_validators_add_error_messages... OK
+   Applying auth.0008_alter_user_username_max_length... OK
+   Applying auth.0009_alter_user_last_name_max_length... OK
+   Applying auth.0010_alter_group_name_max_length... OK
+   Applying auth.0011_update_proxy_permissions... OK
+   Applying auth.0012_alter_user_first_name_max_length... OK
+   Applying sessions.0001_initial... OK
+   Applying store.0001_initial... OK
+ test_cart_add_update_remove (api.tests.test_api_layer.ApiLayerTests.test_cart_add_update_remove) ... /usr/local/lib/python3.13/site-packages/django/core/handlers/base.py:63: UserWarning: No directory at: /home/claude/group11-ecommerce/staticfiles/
+ test_create_product_validation (api.tests.test_api_layer.ApiLayerTests.test_create_product_validation) ... ok
+ test_end_to_end_checkout_event_and_status_change (api.tests.test_api_layer.ApiLayerTests.test_end_to_end_checkout_event_and_status_change) ... [2026-12-08 11:47:14,430] INFO messaging.sqs_client: SQS queues ready: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events (DLQ: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events-dlq)
+ test_error_responses (api.tests.test_api_layer.ApiLayerTests.test_error_responses) ... ok
+ test_health (api.tests.test_api_layer.ApiLayerTests.test_health) ... ok
+ test_invalid_status_value (api.tests.test_api_layer.ApiLayerTests.test_invalid_status_value) ... ok
+ test_list_and_search_products (api.tests.test_api_layer.ApiLayerTests.test_list_and_search_products) ... ok
+ test_bad_message_is_not_deleted (messaging.tests.test_messaging_layer.MessagingLayerTests.test_bad_message_is_not_deleted) ... [2026-12-08 11:47:14,526] INFO messaging.sqs_client: SQS queues ready: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events (DLQ: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events-dlq)
+ test_consumer_confirms_order_creates_notification_and_deletes_message (messaging.tests.test_messaging_layer.MessagingLayerTests.test_consumer_confirms_order_creates_notification_and_deletes_message) ... [2026-12-08 11:47:14,582] INFO messaging.sqs_client: SQS queues ready: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events (DLQ: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events-dlq)
+ test_duplicate_delivery_is_idempotent (messaging.tests.test_messaging_layer.MessagingLayerTests.test_duplicate_delivery_is_idempotent) ... [2026-12-08 11:47:14,663] INFO messaging.sqs_client: SQS queues ready: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events (DLQ: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events-dlq)
+ test_failed_publish_is_kept_and_retried (messaging.tests.test_messaging_layer.MessagingLayerTests.test_failed_publish_is_kept_and_retried) ... [2026-12-08 11:47:14,721] INFO messaging.sqs_client: SQS queues ready: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events (DLQ: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events-dlq)
+ test_publish_sends_message_after_commit (messaging.tests.test_messaging_layer.MessagingLayerTests.test_publish_sends_message_after_commit) ... [2026-12-08 11:47:14,814] INFO messaging.sqs_client: SQS queues ready: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events (DLQ: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events-dlq)
+ test_queues_created_with_dead_letter_policy (messaging.tests.test_messaging_layer.MessagingLayerTests.test_queues_created_with_dead_letter_policy) ... [2026-12-08 11:47:14,870] INFO messaging.sqs_client: SQS queues ready: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events (DLQ: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events-dlq)
+ test_status_changed_event_creates_notification (messaging.tests.test_messaging_layer.MessagingLayerTests.test_status_changed_event_creates_notification) ... [2026-12-08 11:47:14,924] INFO messaging.sqs_client: SQS queues ready: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events (DLQ: https://sqs.eu-central-1.amazonaws.com/123456789012/group11-order-events-dlq)
+ test_add_same_product_twice_merges_quantity (store.tests.test_data_layer.DataLayerTests.test_add_same_product_twice_merges_quantity) ... ok
+ test_cannot_add_more_than_stock (store.tests.test_data_layer.DataLayerTests.test_cannot_add_more_than_stock) ... ok
+ test_checkout_creates_order_decrements_stock_and_empties_cart (store.tests.test_data_layer.DataLayerTests.test_checkout_creates_order_decrements_stock_and_empties_cart) ... ok
+ test_checkout_rolls_back_when_stock_changed (store.tests.test_data_layer.DataLayerTests.test_checkout_rolls_back_when_stock_changed) ... ok
+ test_checkout_with_empty_cart_fails (store.tests.test_data_layer.DataLayerTests.test_checkout_with_empty_cart_fails) ... ok
+ test_customer_email_normalised_and_cart_created (store.tests.test_data_layer.DataLayerTests.test_customer_email_normalised_and_cart_created) ... ok
+ test_db_constraint_rejects_non_positive_price (store.tests.test_data_layer.DataLayerTests.test_db_constraint_rejects_non_positive_price) ... ok
+ test_notification_insert_is_idempotent (store.tests.test_data_layer.DataLayerTests.test_notification_insert_is_idempotent) ... ok
+ test_status_transitions_and_cancel_restores_stock (store.tests.test_data_layer.DataLayerTests.test_status_transitions_and_cancel_restores_stock) ... ok
+ test_unknown_product_raises_not_found (store.tests.test_data_layer.DataLayerTests.test_unknown_product_raises_not_found) ... ok
+ Ran 24 tests in 0.889s
+ OK
